@@ -39,6 +39,7 @@ As skills não fixam métricas. Réguas como gasto mínimo, CTR, ROAS e dias de 
 | `campanhas-por-produto` | Escolhe campanha e ad sets ativos para cada produto pelo tipo de conteúdo |
 | `capacidade-de-paginas` | Escolhe a página de cada anúncio respeitando o limite de anúncios por página |
 | `admanage-lancar` | Lança um draft com pré-voo, acompanha o batch e relança só o que falhou |
+| `achar-anuncio-pelo-link` | Acha todos os anúncios de um post ou reel do Instagram pelo link e pausa com ordem |
 | `subir-conteudo-humanizado` | Processo de ponta a ponta: do link da pasta de creators, TTS ou influs ao draft e ao lançamento |
 
 O plano das próximas skills está em [docs/plano-de-skills.md](docs/plano-de-skills.md).

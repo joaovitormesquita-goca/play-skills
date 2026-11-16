@@ -91,6 +91,20 @@ group by 1, 2
 order by gasto_sem_iof desc;
 ```
 
+## Anúncios criados num dia
+
+Usa o CTE `p` de "Parâmetros: marca e dia". `meta_created_time` só guarda o dia (meia-noite BRT); a hora exata vem da Meta, buscando os ad_ids por ID. Gasto total sem IOF. Validado na Gocase em 27/10/2026.
+
+```sql
+select d.ad_id, d.ad_name, d.campaign_id,
+       (select round(sum(m.spend)::numeric, 0)
+          from mv_facebook_ad_daily m where m.ad_id = d.ad_id) as gasto_total_sem_iof
+from dim_meta_ad d
+join p on d.brand_id = p.brand_id
+where (d.meta_created_time at time zone 'America/Sao_Paulo')::date = p.dia
+order by gasto_total_sem_iof desc nulls last;
+```
+
 ## Frescor do gasto por campanha
 
 Mostra a última hora com dado de cada campanha (BRT). Uma campanha muito atrás das outras está atrasada na coleta.
